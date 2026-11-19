@@ -60,6 +60,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assume.assumeTrue;
 import static org.ttzero.excel.reader.ExcelReader.coordinateToLong;
 import static org.ttzero.excel.reader.ExcelReaderTest.testResourceRoot;
 
@@ -551,6 +552,7 @@ public class PictureTest extends WorkbookTest {
                 );
             }).collect(Collectors.toList());
         }
+        assumeTrue("没有本地图片测试导出功能", !pictureList.isEmpty());
         return pictureList;
     }
 

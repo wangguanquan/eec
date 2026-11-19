@@ -526,7 +526,8 @@ public class ExcelReader implements Closeable {
             sheet.setId(Integer.parseInt(e.attributeValue("sheetId")));
             String state = e.attributeValue("state");
             sheet.setHidden("hidden".equals(state));
-            Relationship r = relManager.getById(e.attributeValue(QName.get("id", ns)));
+            if (ns == null) ns = e.getNamespaceForPrefix("r");
+            Relationship r = relManager.getById(ns != null ? e.attributeValue(QName.get("id", ns)) : e.attributeValue("id"));
             if (r == null) {
                 sheet.close();
                 throw new ExcelReadException("The file format is incorrect or corrupted.");
